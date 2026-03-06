@@ -26,9 +26,7 @@
       --border: #e8d5c0;
       --shadow: rgba(92, 61, 46, 0.12);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: 'Nunito', sans-serif;
       background: var(--cream);
@@ -38,426 +36,79 @@
         radial-gradient(ellipse at 10% 10%, rgba(201,106,62,0.07) 0%, transparent 50%),
         radial-gradient(ellipse at 90% 80%, rgba(107,143,110,0.08) 0%, transparent 50%);
     }
-
-    /* ── HEADER ── */
-    header {
-      text-align: center;
-      padding: 2.5rem 1rem 1.5rem;
-      position: relative;
-    }
+    header { text-align: center; padding: 2.5rem 1rem 1.5rem; }
     .logo-paw {
-      font-size: 3rem;
-      display: block;
+      font-size: 3rem; display: block; margin-bottom: 0.25rem;
       animation: wiggle 3s ease-in-out infinite;
-      margin-bottom: 0.25rem;
     }
     @keyframes wiggle {
       0%,100% { transform: rotate(-5deg); }
       50%      { transform: rotate(5deg); }
     }
-    header h1 {
-      font-size: 2.2rem;
-      font-weight: 900;
-      color: var(--bark);
-      letter-spacing: -0.5px;
-    }
-    header p.tagline {
-      font-family: 'Lora', serif;
-      font-style: italic;
-      color: var(--text-muted);
-      font-size: 1rem;
-      margin-top: 0.25rem;
-    }
-
-    /* ── MAIN LAYOUT ── */
-    .app-container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 0 1.25rem 4rem;
-    }
-
-    /* ── SECTION CARD ── */
-    .card {
-      background: var(--warm-white);
-      border-radius: 20px;
-      border: 1.5px solid var(--border);
-      padding: 1.5rem;
-      margin-bottom: 1.25rem;
-      box-shadow: 0 4px 20px var(--shadow);
-    }
-    .card-title {
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--terracotta);
-      margin-bottom: 1rem;
-    }
-
-    /* ── DOG PROFILE ── */
-    .profile-row {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-    .profile-field {
-      flex: 1;
-      min-width: 120px;
-    }
-    .profile-field label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 0.3rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .profile-field input {
-      width: 100%;
-      padding: 0.55rem 0.75rem;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-family: 'Nunito', sans-serif;
-      font-size: 0.95rem;
-      background: var(--cream);
-      color: var(--text);
-      transition: border-color 0.2s;
-      outline: none;
-    }
-    .profile-field input:focus { border-color: var(--terracotta-light); }
-    .save-profile-btn {
-      margin-top: 0.75rem;
-      background: var(--terracotta-pale);
-      color: var(--terracotta);
-      border: none;
-      border-radius: 10px;
-      padding: 0.5rem 1rem;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .save-profile-btn:hover { background: var(--terracotta-light); color: white; }
-    .profile-saved-badge {
-      display: inline-block;
-      margin-left: 0.5rem;
-      font-size: 0.8rem;
-      color: var(--sage);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-    .profile-saved-badge.show { opacity: 1; }
-
-    /* ── PHOTO UPLOAD ── */
-    .photo-area {
-      border: 2px dashed var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s;
-      background: var(--cream);
-      position: relative;
-    }
-    .photo-area:hover, .photo-area.dragover {
-      border-color: var(--terracotta-light);
-      background: var(--terracotta-pale);
-    }
-    .photo-area input[type="file"] {
-      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
-    }
+    header h1 { font-size: 2.2rem; font-weight: 900; color: var(--bark); letter-spacing: -0.5px; }
+    header p.tagline { font-family: 'Lora', serif; font-style: italic; color: var(--text-muted); font-size: 1rem; margin-top: 0.25rem; }
+    .app-container { max-width: 680px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+    .card { background: var(--warm-white); border-radius: 20px; border: 1.5px solid var(--border); padding: 1.5rem; margin-bottom: 1.25rem; box-shadow: 0 4px 20px var(--shadow); }
+    .card-title { font-size: 0.7rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--terracotta); margin-bottom: 1rem; }
+    .photo-area { border: 2px dashed var(--border); border-radius: 16px; padding: 2rem; text-align: center; cursor: pointer; transition: all 0.2s; background: var(--cream); position: relative; }
+    .photo-area:hover { border-color: var(--terracotta-light); background: var(--terracotta-pale); }
+    .photo-area input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
     .photo-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
     .photo-area p { color: var(--text-muted); font-size: 0.9rem; }
     .photo-area p strong { color: var(--terracotta); }
-    .photo-preview {
-      width: 100%;
-      max-height: 280px;
-      object-fit: cover;
-      border-radius: 14px;
-      display: none;
-    }
+    .photo-preview { width: 100%; max-height: 280px; object-fit: cover; border-radius: 14px; display: none; }
     .photo-preview.visible { display: block; }
-    .photo-change-hint {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 0.5rem;
-      display: none;
-    }
+    .photo-change-hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; display: none; }
     .photo-change-hint.visible { display: block; }
-
-    /* ── MOOD PILLS ── */
-    .pill-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    .pill {
-      padding: 0.5rem 0.9rem;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: var(--cream);
-      font-family: 'Nunito', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
-      color: var(--text-muted);
-      user-select: none;
-    }
+    .pill-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .pill { padding: 0.5rem 0.9rem; border-radius: 999px; border: 1.5px solid var(--border); background: var(--cream); font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: all 0.15s; color: var(--text-muted); user-select: none; }
     .pill:hover { border-color: var(--terracotta-light); color: var(--terracotta); background: var(--terracotta-pale); }
-    .pill.selected {
-      background: var(--terracotta);
-      border-color: var(--terracotta);
-      color: white;
-      transform: scale(1.04);
-    }
-    .pill.selected-green {
-      background: var(--sage);
-      border-color: var(--sage);
-      color: white;
-      transform: scale(1.04);
-    }
-
-    /* ── TIME PILLS ── */
-    .time-pill-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    /* ── WALK LOCATIONS ── */
+    .pill.selected { background: var(--terracotta); border-color: var(--terracotta); color: white; transform: scale(1.04); }
     .walk-location-list { list-style: none; }
-    .walk-location-list li {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.5rem 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.9rem;
-    }
+    .walk-location-list li { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
     .walk-location-list li:last-child { border-bottom: none; }
     .walk-loc-name { flex: 1; font-weight: 700; }
     .walk-loc-notes { color: var(--text-muted); font-size: 0.8rem; }
-    .walk-loc-delete {
-      background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 1rem;
-      padding: 0.1rem 0.3rem; border-radius: 6px;
-      transition: color 0.15s, background 0.15s;
-    }
+    .walk-loc-delete { background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 1rem; padding: 0.1rem 0.3rem; border-radius: 6px; transition: color 0.15s, background 0.15s; }
     .walk-loc-delete:hover { color: var(--terracotta); background: var(--terracotta-pale); }
-    .add-location-row {
-      display: flex;
-      gap: 0.5rem;
-      margin-top: 0.75rem;
-      flex-wrap: wrap;
-    }
-    .add-location-row input {
-      flex: 1;
-      min-width: 100px;
-      padding: 0.5rem 0.75rem;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-family: 'Nunito', sans-serif;
-      font-size: 0.85rem;
-      background: var(--cream);
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.2s;
-    }
+    .add-location-row { display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; }
+    .add-location-row input { flex: 1; min-width: 100px; padding: 0.5rem 0.75rem; border: 1.5px solid var(--border); border-radius: 10px; font-family: 'Nunito', sans-serif; font-size: 0.85rem; background: var(--cream); color: var(--text); outline: none; transition: border-color 0.2s; }
     .add-location-row input:focus { border-color: var(--sage-light); }
-    .add-loc-btn {
-      background: var(--sage-pale);
-      color: var(--sage);
-      border: none;
-      border-radius: 10px;
-      padding: 0.5rem 0.85rem;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: background 0.2s, color 0.2s;
-      white-space: nowrap;
-    }
+    .add-loc-btn { background: var(--sage-pale); color: var(--sage); border: none; border-radius: 10px; padding: 0.5rem 0.85rem; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: background 0.2s, color 0.2s; white-space: nowrap; }
     .add-loc-btn:hover { background: var(--sage); color: white; }
-
-    /* ── SUBMIT BUTTON ── */
-    .submit-btn {
-      width: 100%;
-      padding: 1rem;
-      border-radius: 16px;
-      border: none;
-      background: linear-gradient(135deg, var(--terracotta) 0%, var(--terracotta-light) 100%);
-      color: white;
-      font-family: 'Nunito', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 900;
-      cursor: pointer;
-      letter-spacing: 0.2px;
-      box-shadow: 0 6px 24px rgba(201,106,62,0.35);
-      transition: transform 0.15s, box-shadow 0.15s;
-      margin-top: 0.5rem;
-    }
+    .submit-btn { width: 100%; padding: 1rem; border-radius: 16px; border: none; background: linear-gradient(135deg, var(--terracotta) 0%, var(--terracotta-light) 100%); color: white; font-family: 'Nunito', sans-serif; font-size: 1.1rem; font-weight: 900; cursor: pointer; box-shadow: 0 6px 24px rgba(201,106,62,0.35); transition: transform 0.15s, box-shadow 0.15s; margin-top: 0.5rem; }
     .submit-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,106,62,0.4); }
-    .submit-btn:active { transform: translateY(0); }
     .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    /* ── LOADING ── */
-    .loading-card {
-      text-align: center;
-      padding: 3rem 2rem;
-      display: none;
-    }
+    .loading-card { text-align: center; padding: 3rem 2rem; display: none; }
     .loading-card.visible { display: block; }
-    .loading-paw {
-      font-size: 3rem;
-      display: block;
-      animation: bounce 0.7s ease-in-out infinite alternate;
-      margin-bottom: 1rem;
-    }
-    @keyframes bounce {
-      from { transform: translateY(0); }
-      to   { transform: translateY(-12px); }
-    }
-    .loading-card p {
-      font-family: 'Lora', serif;
-      font-style: italic;
-      color: var(--text-muted);
-      font-size: 1rem;
-    }
-
-    /* ── RESULTS ── */
+    .loading-paw { font-size: 3rem; display: block; animation: bounce 0.7s ease-in-out infinite alternate; margin-bottom: 1rem; }
+    @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+    .loading-card p { font-family: 'Lora', serif; font-style: italic; color: var(--text-muted); font-size: 1rem; }
     .results-section { display: none; }
     .results-section.visible { display: block; }
-    .results-header {
-      font-family: 'Lora', serif;
-      font-size: 1.4rem;
-      color: var(--bark);
-      margin-bottom: 1rem;
-      text-align: center;
-    }
+    .results-header { font-family: 'Lora', serif; font-size: 1.4rem; color: var(--bark); margin-bottom: 1rem; text-align: center; }
     .results-header span { color: var(--terracotta); }
-
-    .suggestion-card {
-      background: var(--warm-white);
-      border-radius: 18px;
-      border: 1.5px solid var(--border);
-      padding: 1.25rem 1.4rem;
-      margin-bottom: 0.85rem;
-      box-shadow: 0 3px 14px var(--shadow);
-      animation: slideUp 0.4s ease both;
-    }
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+    .suggestion-card { background: var(--warm-white); border-radius: 18px; border: 1.5px solid var(--border); padding: 1.25rem 1.4rem; margin-bottom: 0.85rem; box-shadow: 0 3px 14px var(--shadow); animation: slideUp 0.4s ease both; }
     .suggestion-card:nth-child(2) { animation-delay: 0.08s; }
     .suggestion-card:nth-child(3) { animation-delay: 0.16s; }
-
-    .suggestion-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
-      margin-bottom: 0.6rem;
-    }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .suggestion-top { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.6rem; }
     .suggestion-emoji { font-size: 2rem; line-height: 1; flex-shrink: 0; }
-    .suggestion-name {
-      font-size: 1.1rem;
-      font-weight: 900;
-      color: var(--bark);
-    }
-    .suggestion-time {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-top: 0.1rem;
-    }
-    .suggestion-rationale {
-      font-family: 'Lora', serif;
-      font-style: italic;
-      color: var(--bark-light);
-      font-size: 0.9rem;
-      line-height: 1.5;
-      margin-bottom: 0.6rem;
-    }
+    .suggestion-name { font-size: 1.1rem; font-weight: 900; color: var(--bark); }
+    .suggestion-time { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; margin-top: 0.1rem; }
+    .suggestion-rationale { font-family: 'Lora', serif; font-style: italic; color: var(--bark-light); font-size: 0.9rem; line-height: 1.5; margin-bottom: 0.6rem; }
     .tag-row { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
-    .tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
-    }
-    .tag-energy-low  { background: var(--sage-pale); color: var(--sage); }
+    .tag { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; padding: 0.25rem 0.6rem; border-radius: 999px; }
+    .tag-energy-low    { background: var(--sage-pale); color: var(--sage); }
     .tag-energy-medium { background: var(--gold-pale); color: #b8860b; }
-    .tag-energy-high { background: var(--terracotta-pale); color: var(--terracotta); }
-    .walk-location-chip {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--gold-pale);
-      border: 1px solid var(--gold);
-      border-radius: 10px;
-      padding: 0.4rem 0.7rem;
-      font-size: 0.82rem;
-      color: #7a5c00;
-      margin-top: 0.35rem;
-    }
-
-    .follow-up {
-      margin-top: 0.5rem;
-      background: var(--sage-pale);
-      border-radius: 14px;
-      padding: 1rem 1.25rem;
-      border: 1.5px solid #c0d9c2;
-    }
-    .follow-up p {
-      font-family: 'Lora', serif;
-      font-style: italic;
-      color: var(--sage);
-      font-size: 0.9rem;
-    }
-
-    .reset-btn {
-      display: block;
-      width: 100%;
-      margin-top: 1rem;
-      padding: 0.75rem;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      background: var(--cream);
-      font-family: 'Nunito', sans-serif;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
+    .tag-energy-high   { background: var(--terracotta-pale); color: var(--terracotta); }
+    .walk-location-chip { display: flex; align-items: center; gap: 0.4rem; background: var(--gold-pale); border: 1px solid var(--gold); border-radius: 10px; padding: 0.4rem 0.7rem; font-size: 0.82rem; color: #7a5c00; margin-top: 0.35rem; }
+    .follow-up { margin-top: 0.5rem; background: var(--sage-pale); border-radius: 14px; padding: 1rem 1.25rem; border: 1.5px solid #c0d9c2; }
+    .follow-up p { font-family: 'Lora', serif; font-style: italic; color: var(--sage); font-size: 0.9rem; }
+    .reset-btn { display: block; width: 100%; margin-top: 1rem; padding: 0.75rem; border-radius: 14px; border: 1.5px solid var(--border); background: var(--cream); font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.9rem; color: var(--text-muted); cursor: pointer; transition: all 0.15s; }
     .reset-btn:hover { border-color: var(--terracotta-light); color: var(--terracotta); background: var(--terracotta-pale); }
-
-    /* ── ERROR ── */
-    .error-msg {
-      background: #fdf0ed;
-      border: 1.5px solid var(--terracotta-light);
-      border-radius: 14px;
-      padding: 1rem 1.25rem;
-      color: var(--terracotta);
-      font-size: 0.9rem;
-      margin-top: 0.5rem;
-      display: none;
-    }
+    .error-msg { background: #fdf0ed; border: 1.5px solid var(--terracotta-light); border-radius: 14px; padding: 1rem 1.25rem; color: var(--terracotta); font-size: 0.9rem; margin-top: 0.5rem; display: none; }
     .error-msg.visible { display: block; }
-
-    /* ── WORKER URL CONFIG ── */
-    .config-hint {
-      text-align: center;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-    }
-    .config-hint a { color: var(--terracotta); }
-
     @media (max-width: 480px) {
       header h1 { font-size: 1.8rem; }
       .card { padding: 1.2rem; }
@@ -470,54 +121,25 @@
 <header>
   <span class="logo-paw">🐾</span>
   <h1>Puppy Buddy</h1>
-  <p class="tagline">What should you and your pup do right now?</p>
+  <p class="tagline">What should you and Hugh do right now?</p>
 </header>
 
 <div class="app-container">
 
-  <!-- Config hint (update with your Worker URL) -->
-  <p class="config-hint">
-    Worker URL: <code id="workerUrlDisplay">—</code>
-    <a href="#" id="changeWorkerUrl">[change]</a>
-  </p>
-
-  <!-- ── DOG PROFILE ── -->
-  <div class="card" id="profileCard">
-    <p class="card-title">🐶 Your Dog</p>
-    <div class="profile-row">
-      <div class="profile-field">
-        <label>Name</label>
-        <input type="text" id="dogName" placeholder="Biscuit" />
-      </div>
-      <div class="profile-field">
-        <label>Breed</label>
-        <input type="text" id="dogBreed" placeholder="Golden Retriever" />
-      </div>
-      <div class="profile-field">
-        <label>Age</label>
-        <input type="text" id="dogAge" placeholder="2 years" />
-      </div>
-    </div>
-    <button class="save-profile-btn" onclick="saveProfile()">Save profile</button>
-    <span class="profile-saved-badge" id="profileSavedBadge">✓ Saved!</span>
-  </div>
-
-  <!-- ── PHOTO ── -->
   <div class="card">
-    <p class="card-title">📸 Photo of Your Pup Right Now</p>
+    <p class="card-title">📸 Photo of Hugh Right Now</p>
     <div class="photo-area" id="photoArea">
       <input type="file" id="photoInput" accept="image/*" capture="environment" onchange="handlePhoto(event)" />
       <div id="photoPlaceholder">
-        <div class="photo-icon">🐕</div>
+        <div class="photo-icon">🐶</div>
         <p><strong>Tap to take a photo</strong> or upload one</p>
         <p>We'll use it to read the vibes</p>
       </div>
-      <img id="photoPreview" class="photo-preview" alt="Dog photo preview" />
+      <img id="photoPreview" class="photo-preview" alt="Hugh" />
     </div>
     <p class="photo-change-hint" id="photoChangeHint">Tap photo to change</p>
   </div>
 
-  <!-- ── MOOD ── -->
   <div class="card">
     <p class="card-title">💭 Your Mood</p>
     <div class="pill-grid" id="moodPills">
@@ -534,10 +156,9 @@
     </div>
   </div>
 
-  <!-- ── TIME ── -->
   <div class="card">
     <p class="card-title">⏱ Time Available</p>
-    <div class="time-pill-grid" id="timePills">
+    <div class="pill-grid" id="timePills">
       <button class="pill" data-value="5 minutes" onclick="selectPill(this,'time')">5 min</button>
       <button class="pill" data-value="15 minutes" onclick="selectPill(this,'time')">15 min</button>
       <button class="pill" data-value="30 minutes" onclick="selectPill(this,'time')">30 min</button>
@@ -546,7 +167,6 @@
     </div>
   </div>
 
-  <!-- ── WALK LOCATIONS ── -->
   <div class="card">
     <p class="card-title">🗺️ Saved Walk Spots</p>
     <ul class="walk-location-list" id="walkList"></ul>
@@ -557,23 +177,19 @@
     </div>
   </div>
 
-  <!-- ── ERROR ── -->
   <div class="error-msg" id="errorMsg"></div>
 
-  <!-- ── SUBMIT ── -->
   <button class="submit-btn" id="submitBtn" onclick="getSuggestions()">
     🐾 What should we do?
   </button>
 
-  <!-- ── LOADING ── -->
   <div class="card loading-card" id="loadingCard">
     <span class="loading-paw">🐾</span>
-    <p>Reading your pup's energy and your vibe…</p>
+    <p>Reading Hugh's energy and your vibe…</p>
   </div>
 
-  <!-- ── RESULTS ── -->
   <div class="results-section" id="resultsSection">
-    <p class="results-header" id="resultsHeader">Here's what <span id="resultsDogName">you two</span> should do!</p>
+    <p class="results-header">Here's what <span>you and Hugh</span> should do!</p>
     <div id="suggestionList"></div>
     <div class="follow-up" id="followUpBox" style="display:none"></div>
     <button class="reset-btn" onclick="resetApp()">↩ Try again</button>
@@ -582,81 +198,36 @@
 </div>
 
 <script>
-  // ── STATE ──
-  let selectedMood = null;
-  let selectedTime = null;
-  let photoBase64 = null;
-  let workerUrl = localStorage.getItem('puppyBuddyWorkerUrl') || '';
+  var selectedMood = null;
+  var selectedTime = null;
+  var photoBase64 = null;
 
-  // ── INIT ──
-  document.addEventListener('DOMContentLoaded', () => {
-    loadProfile();
+  var WORKER_URL = 'https://puppy-buddy.minotfrye.workers.dev';
+  var DOG_PROFILE = { name: 'Hugh', breed: 'Cockapoo', age: '5 years' };
+
+  document.addEventListener('DOMContentLoaded', function() {
     loadWalkLocations();
-    updateWorkerUrlDisplay();
   });
 
-  function updateWorkerUrlDisplay() {
-    document.getElementById('workerUrlDisplay').textContent = workerUrl || 'not set';
-  }
-
-  document.getElementById('changeWorkerUrl').addEventListener('click', e => {
-    e.preventDefault();
-    const url = prompt('Enter your Cloudflare Worker URL:', workerUrl);
-    if (url !== null) {
-      workerUrl = url.trim();
-      localStorage.setItem('puppyBuddyWorkerUrl', workerUrl);
-      updateWorkerUrlDisplay();
-    }
-  });
-
-  // ── PROFILE ──
-  function loadProfile() {
-    const p = JSON.parse(localStorage.getItem('puppyProfile') || '{}');
-    if (p.name)  document.getElementById('dogName').value  = p.name;
-    if (p.breed) document.getElementById('dogBreed').value = p.breed;
-    if (p.age)   document.getElementById('dogAge').value   = p.age;
-  }
-
-  function saveProfile() {
-    const profile = {
-      name:  document.getElementById('dogName').value.trim(),
-      breed: document.getElementById('dogBreed').value.trim(),
-      age:   document.getElementById('dogAge').value.trim(),
-    };
-    localStorage.setItem('puppyProfile', JSON.stringify(profile));
-    const badge = document.getElementById('profileSavedBadge');
-    badge.classList.add('show');
-    setTimeout(() => badge.classList.remove('show'), 2000);
-  }
-
-  function getProfile() {
-    return JSON.parse(localStorage.getItem('puppyProfile') || '{}');
-  }
-
-  // ── PHOTO ──
   function handlePhoto(event) {
-    const file = event.target.files[0];
+    var file = event.target.files[0];
     if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = e => {
-      const img = new Image();
-      img.onload = () => {
-        // Resize so longest side is max 1200px, then compress to JPEG ~80%
-        const MAX = 1200;
-        let { width, height } = img;
-        if (width > MAX || height > MAX) {
-          if (width > height) { height = Math.round(height * MAX / width); width = MAX; }
-          else                { width = Math.round(width * MAX / height); height = MAX; }
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var img = new Image();
+      img.onload = function() {
+        var MAX = 1200;
+        var w = img.width, h = img.height;
+        if (w > MAX || h > MAX) {
+          if (w > h) { h = Math.round(h * MAX / w); w = MAX; }
+          else       { w = Math.round(w * MAX / h); h = MAX; }
         }
-        const canvas = document.createElement('canvas');
-        canvas.width = width;
-        canvas.height = height;
-        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+        var canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        var dataUrl = canvas.toDataURL('image/jpeg', 0.8);
         photoBase64 = dataUrl.split(',')[1];
-
-        const preview = document.getElementById('photoPreview');
+        var preview = document.getElementById('photoPreview');
         preview.src = dataUrl;
         preview.classList.add('visible');
         document.getElementById('photoPlaceholder').style.display = 'none';
@@ -667,55 +238,40 @@
     reader.readAsDataURL(file);
   }
 
-  // ── PILLS ──
   function selectPill(btn, group) {
-    const grid = group === 'mood' ? 'moodPills' : 'timePills';
-    document.querySelectorAll(`#${grid} .pill`).forEach(p => {
-      p.classList.remove('selected');
-    });
+    var grid = group === 'mood' ? 'moodPills' : 'timePills';
+    document.querySelectorAll('#' + grid + ' .pill').forEach(function(p) { p.classList.remove('selected'); });
     btn.classList.add('selected');
     if (group === 'mood') selectedMood = btn.dataset.value;
     else selectedTime = btn.dataset.value;
   }
 
-  // ── WALK LOCATIONS ──
-  function getWalkLocations() {
-    return JSON.parse(localStorage.getItem('walkLocations') || '[]');
-  }
-
-  function saveWalkLocations(locs) {
-    localStorage.setItem('walkLocations', JSON.stringify(locs));
-  }
-
-  function loadWalkLocations() {
-    const locs = getWalkLocations();
-    renderWalkList(locs);
-  }
+  function getWalkLocations() { return JSON.parse(localStorage.getItem('walkLocations') || '[]'); }
+  function saveWalkLocations(locs) { localStorage.setItem('walkLocations', JSON.stringify(locs)); }
+  function loadWalkLocations() { renderWalkList(getWalkLocations()); }
 
   function renderWalkList(locs) {
-    const ul = document.getElementById('walkList');
+    var ul = document.getElementById('walkList');
     ul.innerHTML = '';
     if (locs.length === 0) {
       ul.innerHTML = '<li style="color:var(--text-muted);font-size:0.85rem;padding:0.5rem 0;">No spots saved yet.</li>';
       return;
     }
-    locs.forEach((loc, i) => {
-      const li = document.createElement('li');
-      li.innerHTML = `
-        <span class="walk-loc-name">${escHtml(loc.name)}</span>
-        ${loc.notes ? `<span class="walk-loc-notes">– ${escHtml(loc.notes)}</span>` : ''}
-        <button class="walk-loc-delete" title="Remove" onclick="removeLocation(${i})">✕</button>
-      `;
+    locs.forEach(function(loc, i) {
+      var li = document.createElement('li');
+      li.innerHTML = '<span class="walk-loc-name">' + escHtml(loc.name) + '</span>' +
+        (loc.notes ? '<span class="walk-loc-notes">– ' + escHtml(loc.notes) + '</span>' : '') +
+        '<button class="walk-loc-delete" onclick="removeLocation(' + i + ')">✕</button>';
       ul.appendChild(li);
     });
   }
 
   function addLocation() {
-    const name = document.getElementById('newLocName').value.trim();
+    var name = document.getElementById('newLocName').value.trim();
     if (!name) return;
-    const notes = document.getElementById('newLocNotes').value.trim();
-    const locs = getWalkLocations();
-    locs.push({ name, notes });
+    var notes = document.getElementById('newLocNotes').value.trim();
+    var locs = getWalkLocations();
+    locs.push({ name: name, notes: notes });
     saveWalkLocations(locs);
     renderWalkList(locs);
     document.getElementById('newLocName').value = '';
@@ -723,108 +279,74 @@
   }
 
   function removeLocation(i) {
-    const locs = getWalkLocations();
+    var locs = getWalkLocations();
     locs.splice(i, 1);
     saveWalkLocations(locs);
     renderWalkList(locs);
   }
 
-  // ── SUBMIT ──
   async function getSuggestions() {
-    const errorEl = document.getElementById('errorMsg');
+    var errorEl = document.getElementById('errorMsg');
     errorEl.classList.remove('visible');
-
     if (!selectedMood) { showError('Pick a mood first 🙂'); return; }
     if (!selectedTime) { showError('How much time do you have?'); return; }
-    if (!workerUrl)    { showError('Set your Worker URL first (tap [change] at the top).'); return; }
 
-    const profile = getProfile();
-    const walkLocations = getWalkLocations();
-
+    var walkLocations = getWalkLocations();
     document.getElementById('submitBtn').style.display = 'none';
     document.getElementById('loadingCard').classList.add('visible');
     document.getElementById('resultsSection').classList.remove('visible');
 
-    // pick a random walk loc if available
-    const randomWalkLoc = walkLocations.length
-      ? walkLocations[Math.floor(Math.random() * walkLocations.length)]
-      : null;
-
     try {
-      const payload = {
-        photo: photoBase64 || null,
-        mood: selectedMood,
-        timeAvailable: selectedTime,
-        dogProfile: profile,
-        walkLocations: walkLocations,
-      };
-
-      const res = await fetch(`${workerUrl}/suggest`, {
+      var res = await fetch(WORKER_URL + '/suggest', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          photo: photoBase64 || null,
+          mood: selectedMood,
+          timeAvailable: selectedTime,
+          dogProfile: DOG_PROFILE,
+          walkLocations: walkLocations
+        })
       });
-
-      if (!res.ok) {
-        const text = await res.text();
-        throw new Error(text || `HTTP ${res.status}`);
-      }
-
-      const data = await res.json();
-      renderResults(data, profile, walkLocations);
-    } catch (err) {
+      if (!res.ok) { var t = await res.text(); throw new Error(t || 'HTTP ' + res.status); }
+      var data = await res.json();
+      renderResults(data, walkLocations);
+    } catch(err) {
       document.getElementById('loadingCard').classList.remove('visible');
       document.getElementById('submitBtn').style.display = '';
       showError('Something went wrong: ' + err.message);
     }
   }
 
-  function renderResults(data, profile, walkLocations) {
+  function renderResults(data, walkLocations) {
     document.getElementById('loadingCard').classList.remove('visible');
-
-    const dogName = profile.name || 'your pup';
-    document.getElementById('resultsDogName').textContent = `you and ${dogName}`;
-
-    const list = document.getElementById('suggestionList');
+    var list = document.getElementById('suggestionList');
     list.innerHTML = '';
 
-    (data.suggestions || []).forEach(s => {
-      const energyClass = {
-        low: 'tag-energy-low',
-        medium: 'tag-energy-medium',
-        high: 'tag-energy-high',
-      }[s.energyRequired] || 'tag-energy-low';
-
-      // pick a walk location chip if this is a walk
-      let walkChip = '';
+    (data.suggestions || []).forEach(function(s) {
+      var ec = { low: 'tag-energy-low', medium: 'tag-energy-medium', high: 'tag-energy-high' }[s.energyRequired] || 'tag-energy-low';
+      var walkChip = '';
       if (s.walkLocation && walkLocations.length > 0) {
-        const loc = walkLocations.find(l => l.name === s.walkLocation)
-               || walkLocations[Math.floor(Math.random() * walkLocations.length)];
-        walkChip = `<div class="walk-location-chip">📍 ${escHtml(loc.name)}${loc.notes ? ' — ' + escHtml(loc.notes) : ''}</div>`;
+        var loc = walkLocations.find(function(l) { return l.name === s.walkLocation; }) || walkLocations[Math.floor(Math.random() * walkLocations.length)];
+        walkChip = '<div class="walk-location-chip">📍 ' + escHtml(loc.name) + (loc.notes ? ' — ' + escHtml(loc.notes) : '') + '</div>';
       }
-
-      const card = document.createElement('div');
+      var card = document.createElement('div');
       card.className = 'suggestion-card';
-      card.innerHTML = `
-        <div class="suggestion-top">
-          <span class="suggestion-emoji">${s.emoji || '🐾'}</span>
-          <div>
-            <div class="suggestion-name">${escHtml(s.activity)}</div>
-            <div class="suggestion-time">${escHtml(s.estimatedTime || '')}</div>
-          </div>
-        </div>
-        <p class="suggestion-rationale">${escHtml(s.rationale)}</p>
-        <div class="tag-row">
-          <span class="tag ${energyClass}">${escHtml(s.energyRequired || 'low')} energy</span>
-        </div>
-        ${walkChip}
-      `;
+      card.innerHTML =
+        '<div class="suggestion-top">' +
+          '<span class="suggestion-emoji">' + (s.emoji || '🐾') + '</span>' +
+          '<div><div class="suggestion-name">' + escHtml(s.activity) + '</div>' +
+          '<div class="suggestion-time">' + escHtml(s.estimatedTime || '') + '</div></div>' +
+        '</div>' +
+        '<p class="suggestion-rationale">' + escHtml(s.rationale) + '</p>' +
+        '<div class="tag-row"><span class="tag ' + ec + '">' + escHtml(s.energyRequired || 'low') + ' energy</span></div>' +
+        walkChip;
       list.appendChild(card);
     });
 
-    const fqBox = document.getElementById('followUpBox');
+    var fqBox = document.getElementById('followUpBox');
     if (data.followUpQuestion) {
-      fqBox.innerHTML = `<p>💬 ${escHtml(data.followUpQuestion)}</p>`;
+      fqBox.innerHTML = '<p>💬 ' + escHtml(data.followUpQuestion) + '</p>';
       fqBox.style.display = '';
     } else {
       fqBox.style.display = 'none';
@@ -842,18 +364,14 @@
   }
 
   function showError(msg) {
-    const el = document.getElementById('errorMsg');
+    var el = document.getElementById('errorMsg');
     el.textContent = msg;
     el.classList.add('visible');
   }
 
   function escHtml(str) {
     if (!str) return '';
-    return String(str)
-      .replace(/&/g,'&amp;')
-      .replace(/</g,'&lt;')
-      .replace(/>/g,'&gt;')
-      .replace(/"/g,'&quot;');
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 </script>
 </body>
