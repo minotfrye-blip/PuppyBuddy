@@ -637,14 +637,32 @@
   function handlePhoto(event) {
     const file = event.target.files[0];
     if (!file) return;
+
     const reader = new FileReader();
     reader.onload = e => {
-      photoBase64 = e.target.result.split(',')[1];
-      const preview = document.getElementById('photoPreview');
-      preview.src = e.target.result;
-      preview.classList.add('visible');
-      document.getElementById('photoPlaceholder').style.display = 'none';
-      document.getElementById('photoChangeHint').classList.add('visible');
+      const img = new Image();
+      img.onload = () => {
+        // Resize so longest side is max 1200px, then compress to JPEG ~80%
+        const MAX = 1200;
+        let { width, height } = img;
+        if (width > MAX || height > MAX) {
+          if (width > height) { height = Math.round(height * MAX / width); width = MAX; }
+          else                { width = Math.round(width * MAX / height); height = MAX; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+        photoBase64 = dataUrl.split(',')[1];
+
+        const preview = document.getElementById('photoPreview');
+        preview.src = dataUrl;
+        preview.classList.add('visible');
+        document.getElementById('photoPlaceholder').style.display = 'none';
+        document.getElementById('photoChangeHint').classList.add('visible');
+      };
+      img.src = e.target.result;
     };
     reader.readAsDataURL(file);
   }
